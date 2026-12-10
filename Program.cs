@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using studentapiredo.Data;
+using studentapiredo.Repositories;
+using studentapiredo.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IStudentServices, StudentServices>();
 
 var app = builder.Build();
 
